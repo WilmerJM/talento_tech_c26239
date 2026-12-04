@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/output.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
+    <script src="../js/theme-color/theme_color_init.js"></script>
+    <script src="../js/theme-color/theme_color.js" defer></script>
+    <script src="../js/products/products.js"></script>
+    <script src="../js/cart/cart.js" defer></script>
+    <script src="../js/cart/checkout.js" defer></script>
+    <title>Cart</title>
+</head>
+
+<body
+    class="h-dvh font-brand-paragraph-1 antialiased bg-brand-l-fondo dark:bg-brand-d-fondo text-brand-l-texto-primario dark:text-brand-d-acento-primario">
+    <header>
+        <div
+            class="max-w-7xl mx-auto flex items-center justify-between border-b-2 border-brand-l-bordes dark:border-brand-d-bordes">
+            <picture class="">
+                <img src="../img/logo/logo_light.jfif" alt=""
+                    class="block dark:hidden h-30 rounded-full lg:w-20 lg:h-20">
+                <img src="../img/logo/logo_dark.jfif" alt=""
+                    class="hidden dark:block h-30 rounded-full lg:w-20 lg:h-20">
+            </picture>
+            <div class="flex items-center gap-10">
+                <nav>
+                    <ul
+                        class="font-brand-paragraph-1 font-bold  text-brand-l-acento-primario dark:text-brand-d-acento-primario">
+                        <li>
+                            <a href="index.html">Inicio</a>
+                        </li>
+                    </ul>
+                </nav>
+                <button id="theme-toggle" class=" grid h-10 w-10 place-items-center rounded-full text-neutral-700 transition-colors hover:bg-neutral-100 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:text-neutral-300 dark:hover:bg-neutral-800
+                md:order-3">
+                    <!-- Luna: visible en tema claro -->
+                    <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path
+                            d="M21.752 15.002A9.718 9.718 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+                    </svg>
+                    <!-- Sol: visible en tema oscuro -->
+                    <svg class="hidden h-5 w-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path
+                            d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+    <h2 class="font-brand-title-1 text-center py-10 font-extrabold text-2xl lg:text-4xl">Finalizar Compra</h2>
+
+    <main class="px-2 max-w-7xl mx-auto gap-4 flex flex-col lg:flex-row lg:justify-evenly">
+        <section
+            class="p-4 border border-brand-l-bordes dark:border-brand-d-bordes rounded-sm flex flex-col gap-2 lg:basis-lg">
+            <h3 class="text-center font-brand-title-1 text-2xl font-bold lg:text-4xl">Carrito</h3>
+            <div id="cart-list" class="flex flex-col gap-4">
+
+            </div>
+            <p class="text-lg font-bold">Total: <span id="total-amount"></span></p>
+            <div
+                class="active:scale-99 cursor-pointer flex border border-orange-700 text-orange-700 font-medium gap-2 w-max p-2 rounded-lg lg:p-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                    <!--Boxicons v3.0.8 https://boxicons.com | License  https://docs.boxicons.com/free-->
+                    <path
+                        d="M17 6V4c0-1.1-.9-2-2-2H9c-1.1 0-2 .9-2 2v2H2v2h2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8h2V6zM9 4h6v2H9zM6 20V8h12v12z">
+                    </path>
+                    <path d="M9 10h2v8H9zm4 0h2v8h-2z"></path>
+                </svg>
+                <button onclick="deleteCart();showCart();" class="cursor-pointer flex items-center gap-1">Vaciar
+                    Carrito</button>
+            </div>
+        </section>
+
+        <section
+            class="flex flex-col gap-2 p-4 border border-brand-l-bordes dark:border-brand-d-bordes rounded-sm lg:basis-lg">
+            <h3 class="text-center font-brand-title-1 text-2xl font-bold lg:text-4xl">Datos Personales</h3>
+
+            <label class="font-bold" for="nombre">Nombre</label>
+            <input class="border border-brand-l-bordes rounded-md p-2" type="text" id="nombre" placeholder="Leo Messi">
+
+            <label class="font-bold" for="email">Email</label>
+            <input class="border border-brand-l-bordes rounded-md p-2" type="email" id="email"
+                placeholder="Messi@gmail.com">
+            <button onclick="checkout()"
+                class="active:scale-99 cursor-pointer bg-amber-300 font-bold hover:bg-amber-400 border dark:text-neutral-800 p-2 rounded-lg lg:p-1 self-start">Confirmar
+                Compra</button>
+        </section>
+    </main>
+
+    <footer class="max-w-7xl mx-auto flex border-t-2 py-5 justify-center items-center border-brand-l-bordes dark:border-brand-d-bordes mt-30">
+        <p class="text-center text-lg font-bold font-brand-title-1">&copy; 2026 Galería Nocturna Bonsai Store </p>
+    </footer>
+</body>
+
+</html>

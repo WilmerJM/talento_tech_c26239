@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+@import "tailwindcss";
+
+/* El modo oscuro se activa con la clase .dark en <html>, no solo con el sistema. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-brand-l-fondo:#F5F3EE;
+    --color-brand-l-superficie: #ECE8DF;
+    --color-brand-l-bordes: #D4CBB8;
+    --color-brand-l-texto-primario: #181A18;
+    --color-brand-l-texto-secundario: #5C5E59;
+    --color-brand-l-acento-primario: #9E7B3E;
+    --color-brand-l-acento-secundario: #3B4D42;
+
+    --color-brand-d-fondo:#141715;
+    --color-brand-d-superficie: #1E2320;
+    --color-brand-d-bordes: #3A352A;
+    --color-brand-d-texto-primario: #EFECE6;
+    --color-brand-d-texto-secundario: #858E88;
+    --color-brand-d-acento-primario: #C6A467;
+    --color-brand-d-acento-secundario: #6B8575;
+
+    --font-brand-title-1: "Cormorant Garamond";
+    --font-brand-paragraph-1: "Plus Jakarta Sans", sans-serif;
+}
+@layer components{
+    .menu-closed{
+        transform: translateX(-100%);
+    }
+}
