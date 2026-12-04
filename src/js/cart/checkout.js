@@ -69,7 +69,7 @@ function checkout() {
     confirmButtonColor: "#2F8F83"
   }).then(function () {
     // .then se ejecuta cuando el usuario cierra el cartel
-    window.location.href = "index.html";
+    window.location.href = "../../index.html";
   });
 }
 
